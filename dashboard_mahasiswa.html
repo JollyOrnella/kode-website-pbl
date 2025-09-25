@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Mahasiswa{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>Dashboard Mahasiswa</h1>
+    <div class="alert alert-info">
+        <h4>Selamat datang, {{ current_user.username }}!</h4>
+        <p>Anda login sebagai mahasiswa.</p>
+    </div>
+    
+    <!-- Statistik Keluhan -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center bg-primary text-white">
+                <div class="card-body">
+                    <h3>{{ total_keluhan }}</h3>
+                    <p>Total Keluhan</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center bg-warning text-dark">
+                <div class="card-body">
+                    <h3>{{ keluhan_menunggu }}</h3>
+                    <p>Menunggu</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center bg-info text-white">
+                <div class="card-body">
+                    <h3>{{ keluhan_diproses }}</h3>
+                    <p>Diproses</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center bg-success text-white">
+                <div class="card-body">
+                    <h3>{{ keluhan_selesai }}</h3>
+                    <p>Selesai</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Menu Utama -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-plus-circle"></i> Ajukan Keluhan</h5>
+                </div>
+                <div class="card-body">
+                    <p>Sampaikan masalah atau keluhan Anda kepada konselor yang tersedia.</p>
+                    <ul class="list-unstyled">
+                        <li>✓ Konsultasi akademik</li>
+                        <li>✓ Masalah pribadi</li>
+                        <li>✓ Konseling karir</li>
+                        <li>✓ Masalah sosial</li>
+                    </ul>
+                    <a href="{{ url_for('ajukan_keluhan') }}" class="btn btn-primary">
+                        <i class="fas fa-edit"></i> Ajukan Keluhan Baru
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-history"></i> Riwayat Keluhan</h5>
+                </div>
+                <div class="card-body">
+                    <p>Pantau status dan perkembangan keluhan yang telah Anda ajukan.</p>
+                    <ul class="list-unstyled">
+                        <li>✓ Status keluhan real-time</li>
+                        <li>✓ Respon dari konselor</li>
+                        <li>✓ Riwayat komunikasi lengkap</li>
+                        <li>✓ Download laporan</li>
+                    </ul>
+                    <a href="{{ url_for('riwayat_keluhan') }}" class="btn btn-secondary">
+                        <i class="fas fa-list"></i> Lihat Riwayat
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Informasi Tambahan -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-info-circle"></i> Informasi Penting</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h6>Jam Operasional</h6>
+                            <p class="text-muted">Senin - Jumat: 08:00 - 16:00<br>Sabtu: 08:00 - 12:00</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h6>Waktu Respon</h6>
+                            <p class="text-muted">Keluhan akan direspon dalam 1x24 jam pada hari kerja</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h6>Kontak Darurat</h6>
+                            <p class="text-muted">Telepon: (021) 123-4567<br>Email: konseling@universitas.ac.id</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

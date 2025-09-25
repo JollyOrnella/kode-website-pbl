@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Konselor{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>Dashboard Konselor</h1>
+    <div class="alert alert-info">
+        <h4>Selamat datang, {{ current_user.username }}!</h4>
+        <p>Anda login sebagai konselor.</p>
+    </div>
+    
+    <!-- Keluhan Menunggu -->
+    <div class="card mb-4">
+        <div class="card-header">
+            <h5><i class="fas fa-clock"></i> Keluhan Menunggu Ditangani ({{ keluhan_menunggu|length }})</h5>
+        </div>
+        <div class="card-body">
+            {% if keluhan_menunggu %}
+                <div class="row">
+                    {% for keluhan in keluhan_menunggu %}
+                        <div class="col-md-6 mb-3">
+                            <div class="card border-warning">
+                                <div class="card-header">
+                                    <div class="d-flex justify-content-between">
+                                        <h6>{{ keluhan.judul }}</h6>
+                                        <span class="badge bg-warning">{{ keluhan.kategori }}</span>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <p><strong>Mahasiswa:</strong> {{ keluhan.mahasiswa.username }}</p>
+                                    <p><strong>Tanggal:</strong> {{ keluhan.tanggal_dibuat.strftime('%d %B %Y') }}</p>
+                                    <p class="text-truncate">{{ keluhan.deskripsi[:100] }}...</p>
+                                    
+                                    <div class="d-flex gap-2">
+                                        <a href="{{ url_for('detail_keluhan', keluhan_id=keluhan.id) }}" 
+                                           class="btn btn-sm btn-outline-info">Detail</a>
+                                        <form method="POST" action="{{ url_for('tangani_keluhan', keluhan_id=keluhan.id) }}" 
+                                              style="display: inline;">
+                                            <button type="submit" class="btn btn-sm btn-primary">Tangani</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <p class="text-muted">Tidak ada keluhan yang menunggu ditangani.</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <!-- Keluhan yang Saya Tangani -->
+    <div class="card">
+        <div class="card-header">
+            <h5><i class="fas fa-tasks"></i> Keluhan yang Saya Tangani ({{ keluhan_saya|length }})</h5>
+        </div>
+        <div class="card-body">
+            {% if keluhan_saya %}
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Judul</th>
+                                <th>Mahasiswa</th>
+                                <th>Kategori</th>
+                                <th>Status</th>
+                                <th>Tanggal</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for keluhan in keluhan_saya %}
+                                <tr>
+                                    <td>{{ keluhan.judul }}</td>
+                                    <td>{{ keluhan.mahasiswa.username }}</td>
+                                    <td><span class="badge bg-secondary">{{ keluhan.kategori }}</span></td>
+                                    <td>
+                                        {% if keluhan.status == 'Diproses' %}
+                                            <span class="badge bg-info">{{ keluhan.status }}</span>
+                                        {% elif keluhan.status == 'Selesai' %}
+                                            <span class="badge bg-success">{{ keluhan.status }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>{{ keluhan.tanggal_dibuat.strftime('%d/%m/%Y') }}</td>
+                                    <td>
+                                        <a href="{{ url_for('detail_keluhan', keluhan_id=keluhan.id) }}" 
+                                           class="btn btn-sm btn-outline-info me-1">Detail</a>
+                                        {% if keluhan.status == 'Diproses' %}
+                                            <a href="{{ url_for('respon_keluhan', keluhan_id=keluhan.id) }}" 
+                                               class="btn btn-sm btn-primary">Respon</a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <p class="text-muted">Anda belum menangani keluhan apapun.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

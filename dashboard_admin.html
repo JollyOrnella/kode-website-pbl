@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard Admin{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>Dashboard Admin</h1>
+    <div class="alert alert-success">
+        <h4>Selamat datang, {{ current_user.username }}!</h4>
+        <p>Anda login sebagai administrator.</p>
+    </div>
+    
+    <!-- Statistik -->
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card text-center bg-primary text-white">
+                <div class="card-body">
+                    <h3>{{ total_users }}</h3>
+                    <p>Total Users</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center bg-info text-white">
+                <div class="card-body">
+                    <h3>{{ total_mahasiswa }}</h3>
+                    <p>Mahasiswa</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center bg-warning text-dark">
+                <div class="card-body">
+                    <h3>{{ total_konselor }}</h3>
+                    <p>Konselor</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center bg-success text-white">
+                <div class="card-body">
+                    <h3>{{ total_keluhan }}</h3>
+                    <p>Total Keluhan</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Menu Admin -->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-users"></i> Management User</h5>
+                </div>
+                <div class="card-body">
+                    <p>Kelola user mahasiswa dan konselor dalam sistem.</p>
+                    <ul class="list-unstyled">
+                        <li>✓ Lihat semua user</li>
+                        <li>✓ Edit role user</li>
+                        <li>✓ Deaktivasi user</li>
+                        <li>✓ Reset password</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary">
+                        <i class="fas fa-users-cog"></i> Kelola User
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-chart-bar"></i> Laporan Sistem</h5>
+                </div>
+                <div class="card-body">
+                    <p>Monitor aktivitas dan performa sistem konseling.</p>
+                    <ul class="list-unstyled">
+                        <li>✓ Statistik keluhan</li>
+                        <li>✓ Performa konselor</li>
+                        <li>✓ Tingkat kepuasan</li>
+                        <li>✓ Export data</li>
+                    </ul>
+                    <a href="#" class="btn btn-secondary">
+                        <i class="fas fa-chart-line"></i> Lihat Laporan
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Informasi Sistem -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5><i class="fas fa-cog"></i> Pengaturan Sistem</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <h6>Status Sistem</h6>
+                            <span class="badge bg-success fs-6">Online</span>
+                            <p class="text-muted mt-2">Sistem berjalan normal</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h6>Database</h6>
+                            <span class="badge bg-success fs-6">Connected</span>
+                            <p class="text-muted mt-2">Koneksi database stabil</p>
+                        </div>
+                        <div class="col-md-4">
+                            <h6>Backup Terakhir</h6>
+                            <p class="text-muted">Belum ada backup</p>
+                            <button class="btn btn-sm btn-outline-primary">Backup Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

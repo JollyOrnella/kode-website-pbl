@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Respon Keluhan{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8">
+            <!-- Detail Keluhan -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5>Detail Keluhan</h5>
+                </div>
+                <div class="card-body">
+                    <h6>{{ keluhan.judul }}</h6>
+                    <p><strong>Mahasiswa:</strong> {{ keluhan.mahasiswa.username }}</p>
+                    <p><strong>Kategori:</strong> {{ keluhan.kategori }}</p>
+                    <p><strong>Tanggal:</strong> {{ keluhan.tanggal_dibuat.strftime('%d %B %Y, %H:%M') }}</p>
+                    <hr>
+                    <h6>Deskripsi:</h6>
+                    <p>{{ keluhan.deskripsi }}</p>
+                </div>
+            </div>
+            
+            <!-- Riwayat Respon -->
+            {% if keluhan.respon %}
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h6>Riwayat Respon</h6>
+                    </div>
+                    <div class="card-body">
+                        {% for respon in keluhan.respon %}
+                            <div class="border-start border-primary ps-3 mb-3">
+                                <div class="d-flex justify-content-between">
+                                    <strong>{{ respon.konselor.username }}</strong>
+                                    <small class="text-muted">{{ respon.tanggal_respon.strftime('%d %B %Y, %H:%M') }}</small>
+                                </div>
+                                <p class="mt-2">{{ respon.pesan }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endif %}
+            
+            <!-- Form Respon Baru -->
+            <div class="card">
+                <div class="card-header">
+                    <h5>Berikan Respon</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="pesan" class="form-label">Pesan Respon</label>
+                            <textarea class="form-control" id="pesan" name="pesan" rows="6" 
+                                      placeholder="Tuliskan respon/saran untuk mahasiswa..." required></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="status" class="form-label">Update Status</label>
+                            <select class="form-control" id="status" name="status" required>
+                                <option value="Diproses" {% if keluhan.status == 'Diproses' %}selected{% endif %}>
+                                    Masih Diproses
+                                </option>
+                                <option value="Selesai">Tandai Selesai</option>
+                            </select>
+                            <div class="form-text">
+                                Pilih "Selesai" jika keluhan sudah tertangani dengan baik
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{{ url_for('dashboard_konselor') }}" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Kembali
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i> Kirim Respon
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Sidebar Tips -->
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header">
+                    <h6><i class="fas fa-lightbulb"></i> Tips Konseling</h6>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled">
+                        <li class="mb-2">✓ Dengarkan dengan empati</li>
+                        <li class="mb-2">✓ Berikan respon yang konstruktif</li>
+                        <li class="mb-2">✓ Tawarkan solusi yang realistis</li>
+                        <li class="mb-2">✓ Jaga kerahasiaan klien</li>
+                        <li class="mb-2">✓ Follow up jika diperlukan</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6><i class="fas fa-info-circle"></i> Panduan Respon</h6>
+                </div>
+                <div class="card-body">
+                    <p class="small">
+                        <strong>Struktur respon yang baik:</strong>
+                    </p>
+                    <ol class="small">
+                        <li>Akui perasaan mahasiswa</li>
+                        <li>Analisis situasi</li>
+                        <li>Berikan saran konkret</li>
+                        <li>Tawarkan dukungan lanjutan</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Auto-resize textarea
+document.getElementById('pesan').addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = (this.scrollHeight) + 'px';
+});
+</script>
+{% endblock %}

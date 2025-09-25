@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}Ajukan Keluhan{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4><i class="fas fa-edit"></i> Ajukan Keluhan Baru</h4>
+                </div>
+                <div class="card-body">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label for="judul" class="form-label">Judul Keluhan *</label>
+                            <input type="text" class="form-control" id="judul" name="judul" 
+                                   placeholder="Masukkan judul singkat keluhan Anda" required>
+                            <div class="form-text">Contoh: "Kesulitan memahami materi statistik"</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="kategori" class="form-label">Kategori Keluhan *</label>
+                            <select class="form-control" id="kategori" name="kategori" required>
+                                <option value="">-- Pilih Kategori --</option>
+                                <option value="Akademik">Akademik</option>
+                                <option value="Pribadi">Masalah Pribadi</option>
+                                <option value="Sosial">Masalah Sosial</option>
+                                <option value="Karir">Konseling Karir</option>
+                                <option value="Keuangan">Masalah Keuangan</option>
+                                <option value="Keluarga">Masalah Keluarga</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="deskripsi" class="form-label">Deskripsi Detail *</label>
+                            <textarea class="form-control" id="deskripsi" name="deskripsi" rows="6" 
+                                      placeholder="Jelaskan masalah Anda secara detail..." required></textarea>
+                            <div class="form-text">
+                                Semakin detail informasi yang Anda berikan, semakin baik konselor dapat membantu Anda.
+                                Ceritakan kronologi, perasaan Anda, dan bantuan apa yang Anda harapkan.
+                            </div>
+                        </div>
+                        
+                        <!-- Informasi Privasi -->
+                        <div class="alert alert-info">
+                            <h6><i class="fas fa-shield-alt"></i> Jaminan Kerahasiaan</h6>
+                            <ul class="mb-0">
+                                <li>Semua informasi yang Anda berikan akan dijaga kerahasiaannya</li>
+                                <li>Hanya konselor yang ditugaskan yang dapat melihat keluhan Anda</li>
+                                <li>Data Anda tidak akan dibagikan kepada pihak ketiga tanpa persetujuan</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a href="{{ url_for('dashboard_mahasiswa') }}" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Kembali
+                            </a>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-paper-plane"></i> Kirim Keluhan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Auto-resize textarea
+document.getElementById('deskripsi').addEventListener('input', function() {
+    this.style.height = 'auto';
+    this.style.height = (this.scrollHeight) + 'px';
+});
+</script>
+{% endblock %}
